@@ -29,9 +29,15 @@ def unify(x, y, substitution=None):
     return None
 
 
-# Example
-expr1 = ("Eats", "x", "Apple")
-expr2 = ("Eats", "Riya", "y")
+# User Input
+p1 = input("Enter first predicate: ")
+args1 = input("Enter arguments of first predicate separated by space: ").split()
+
+p2 = input("Enter second predicate: ")
+args2 = input("Enter arguments of second predicate separated by space: ").split()
+
+expr1 = (p1, *args1)
+expr2 = (p2, *args2)
 
 result = unify(expr1, expr2)
 
