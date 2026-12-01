@@ -1,15 +1,6 @@
 
 # Forward Chaining in First Order Logic
 
-# Knowledge Base (Facts)
-knowledge_base = [
-    ("American", "Robert"),
-    ("Enemy", "A", "America"),
-    ("Owns", "A", "T1"),
-    ("Missile", "T1")
-]
-
-# Forward Chaining Rules
 def forward_chaining(kb):
 
     # Rule 1: Enemy(x, America) -> Hostile(x)
@@ -40,7 +31,6 @@ def forward_chaining(kb):
 
     # Rule 4: American(x) AND Weapon(y) AND
     # Sells(x,y,z) AND Hostile(z) -> Criminal(x)
-
     for fact1 in kb[:]:
         for fact2 in kb[:]:
             for fact3 in kb[:]:
@@ -64,18 +54,36 @@ def forward_chaining(kb):
     return kb
 
 
-# Execute Forward Chaining
-print("Initial Knowledge Base:")
-for fact in knowledge_base:
+# User Input
+kb = []
+
+n = int(input("Enter number of facts: "))
+
+print("\nEnter facts:")
+print("Examples: American Robert")
+print("          Enemy A America")
+print("          Owns A T1")
+print("          Missile T1")
+
+for i in range(n):
+    fact = tuple(input("Enter fact: ").split())
+    kb.append(fact)
+
+# Display initial KB
+print("\nInitial Knowledge Base:")
+for fact in kb:
     print(fact)
 
+# Apply Forward Chaining
 print("\nForward Chaining:")
-knowledge_base = forward_chaining(knowledge_base)
+kb = forward_chaining(kb)
 
-# Check Goal
-goal = ("Criminal", "Robert")
+# User enters goal
+print("\nEnter goal:")
+goal = tuple(input().split())
 
-if goal in knowledge_base:
-    print("\nGoal Proved: Robert is Criminal")
+# Check goal
+if goal in kb:
+    print("\nGoal Proved:", goal)
 else:
     print("\nGoal Not Proved")
